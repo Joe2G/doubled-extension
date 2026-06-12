@@ -1,0 +1,76 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+ytd-menu-renderer, #top-level-buttons-computed, .style-scope.ytd-menu-renderer, ytd-actions-bar-renderer {
+  overflow: visible !important; contain: none !important;
+}
+
+ytd-download-button-renderer.dd-hijacked, ytd-download-button-renderer.dd-hijacked * {
+  display: none !important; width: 0 !important; height: 0 !important; visibility: hidden !important;
+}
+
+.dd-youtube-menu-container {
+  position: relative !important; display: inline-block !important; margin: 0 6px !important;
+  font-family: system-ui, -apple-system, sans-serif !important; direction: rtl !important; z-index: 99999 !important;
+}
+
+.dd-btn-main {
+  background: linear-gradient(135deg, #1E40AF, #3B82F6) !important; color: white !important;
+  border: none !important; padding: 8px 16px !important; border-radius: 18px !important;
+  font-weight: bold !important; cursor: pointer !important; font-size: 13px !important;
+  display: flex !important; align-items: center !important; gap: 6px !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important; transition: all 0.2s ease !important;
+}
+
+.dd-btn-main:hover {
+  transform: translateY(-1px) !important; box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5) !important;
+}
+
+.dd-dropdown-menu {
+  display: none; position: absolute !important; top: 115% !important; right: 0 !important;
+  background: #0D1326 !important; border: 1px solid #1E293B !important; min-width: 280px !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7) !important; border-radius: 12px !important;
+  z-index: 2147483647 !important; direction: rtl !important;
+  /* 💡 التعديل السحري: إضافة أقصى طول وسكرول */
+  max-height: 320px !important; overflow-y: auto !important; overflow-x: hidden !important;
+}
+
+/* 💡 تجميل شريط السكرول ليناسب الثيم المظلم */
+.dd-dropdown-menu::-webkit-scrollbar { width: 6px !important; }
+.dd-dropdown-menu::-webkit-scrollbar-track { background: #0D1326 !important; border-radius: 12px !important; }
+.dd-dropdown-menu::-webkit-scrollbar-thumb { background: #3B82F6 !important; border-radius: 12px !important; }
+
+.dd-dropdown-menu.show { display: block !important; animation: fadeInDD 0.2s ease; }
+
+.dd-dropdown-item {
+  padding: 12px 16px !important; color: #E5E7EB !important; cursor: pointer !important;
+  font-size: 13px !important; text-align: right !important; transition: background 0.2s !important;
+  border-bottom: 1px solid #1E293B !important; display: flex !important; align-items: center !important; gap: 8px !important;
+}
+
+.dd-dropdown-item:last-child { border-bottom: none !important; }
+.dd-dropdown-item:hover { background: #1E293B !important; color: #38BDF8 !important; }
+
+/* ستايل شاشة الانتظار لتهيئة الجودات الحقيقية */
+.dd-dropdown-loading {
+  padding: 16px !important; color: #9CA3AF !important; font-size: 12px !important;
+  text-align: center !important; background: #070A13 !important;
+}
+.text-danger { color: #EF4444 !important; }
+
+.dd-floating-sniper { position: absolute !important; top: 10px !important; right: 10px !important; z-index: 2147483647; font-family: system-ui, sans-serif !important; }
+.dd-floating-trigger {
+  background: rgba(13, 19, 38, 0.95) !important; color: white !important; border: 1px solid #312e81 !important;
+  padding: 6px 12px !important; border-radius: 6px !important; font-size: 12px !important; font-weight: bold !important;
+  cursor: pointer !important; display: flex !important; align-items: center !important; gap: 8px !important;
+  backdrop-filter: blur(4px) !important; box-shadow: 0 4px 10px rgba(0,0,0,0.4) !important;
+}
+.dd-floating-trigger:hover { background: #1E293B !important; border-color: #3B82F6 !important; }
+
+.dd-pulse { width: 8px !important; height: 8px !important; background: #10B981 !important; border-radius: 50% !important; display: inline-block !important; box-shadow: 0 0 8px #10B981 !important; animation: pulseBlinkDD 1.5s infinite !important; }
+
+@keyframes pulseBlinkDD {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 12px #10B981; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+@keyframes fadeInDD { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
